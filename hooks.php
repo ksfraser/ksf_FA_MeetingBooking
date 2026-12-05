@@ -159,18 +159,18 @@ class hooks_ksf_FA_MeetingBooking extends hooks
             return false;
         }
 
-        if (!\$check_only) {
-            \$this->install_common_table('ksf_modules.sql');
+        if (!$check_only) {
+            $this->install_common_table('ksf_modules.sql');
         }
 
         if (file_exists(dirname(__FILE__) . '/sql/install.sql')) {
-            \$updates = array(
+            $updates = array(
                 'ksf_meeting_bookings.sql'      => array('meeting_bookings'),
                 'ksf_meeting_availability.sql'  => array('meeting_availability'),
                 'ksf_meeting_intake_forms.sql'  => array('meeting_intake_forms'),
                 'ksf_meeting_intake_responses.sql' => array('meeting_intake_responses'),
             );
-            return \$this->update_databases(\$company, \$updates, \$check_only);
+            return $this->update_databases($company, $updates, $check_only);
         }
 
         return true;
@@ -178,64 +178,64 @@ class hooks_ksf_FA_MeetingBooking extends hooks
 
     private function ksf_fa_common_available()
     {
-        \$autoload = dirname(__FILE__) . '/vendor/autoload.php';
-        if (!file_exists(\$autoload)) {
+        $autoload = dirname(__FILE__) . '/vendor/autoload.php';
+        if (!file_exists($autoload)) {
             return false;
         }
         return class_exists('ksfraser\\FrontAccounting\\Common\\Utils\\SchemaInstaller', false);
     }
 
-    private function install_common_table(string \$tableFile): bool
+    private function install_common_table(string $tableFile): bool
     {
-        \$vendorDir = dirname(__FILE__) . '/vendor/ksfraser/ksf-fa-common';
-        \$sqlPath   = \$vendorDir . '/sql/' . \$tableFile;
+        $vendorDir = dirname(__FILE__) . '/vendor/ksfraser/ksf-fa-common';
+        $sqlPath   = $vendorDir . '/sql/' . $tableFile;
 
-        if (!file_exists(\$sqlPath)) {
-            error_log('KSF Module: common table SQL not found: ' . \$sqlPath);
+        if (!file_exists($sqlPath)) {
+            error_log('KSF Module: common table SQL not found: ' . $sqlPath);
             return false;
         }
 
-        \$sql = file_get_contents(\$sqlPath);
-        if (\$sql === false) {
+        $sql = file_get_contents($sqlPath);
+        if ($sql === false) {
             return false;
         }
 
-        \$sql = preg_replace('/--[^\n]*/', '', \$sql);
-        \$sql = preg_replace('/\/\*.*?\*\//s', '', \$sql);
-        \$statements = array_map('trim', explode(';', \$sql));
+        $sql = preg_replace('/--[^\n]*/', '', $sql);
+        $sql = preg_replace('/\/\*.*?\*\//s', '', $sql);
+        $statements = array_map('trim', explode(';', $sql));
 
-        \$ok = true;
-        foreach (\$statements as \$stmt) {
-            \$stmt = trim(\$stmt);
-            if (\$stmt === '') {
+        $ok = true;
+        foreach ($statements as $stmt) {
+            $stmt = trim($stmt);
+            if ($stmt === '') {
                 continue;
             }
-            if (!db_query(\$stmt, 'Common table install failed: ' . substr(\$stmt, 0, 80))) {
-                \$ok = false;
+            if (!db_query($stmt, 'Common table install failed: ' . substr($stmt, 0, 80))) {
+                $ok = false;
             }
         }
-        return \$ok;
+        return $ok;
     }
 
     private function ensure_composer_dependencies() {
-        \$module_dir = dirname(__FILE__);
-        \$autoload_path = \$module_dir . '/vendor/autoload.php';
+        $module_dir = dirname(__FILE__);
+        $autoload_path = $module_dir . '/vendor/autoload.php';
 
-        if (file_exists(\$autoload_path)) {
+        if (file_exists($autoload_path)) {
             return;
         }
 
-        \$composer_path = \$module_dir . '/composer.json';
-        if (!file_exists(\$composer_path)) {
+        $composer_path = $module_dir . '/composer.json';
+        if (!file_exists($composer_path)) {
             return;
         }
 
-        chdir(\$module_dir);
-        \$output = array();
-        \$return_code = 0;
-        exec('composer install --no-interaction --prefer-dist 2>&1', \$output, \$return_code);
-        if (\$return_code !== 0) {
-            error_log('KSF Module: composer install failed: ' . implode("\n", \$output));
+        chdir($module_dir);
+        $output = array();
+        $return_code = 0;
+        exec('composer install --no-interaction --prefer-dist 2>&1', $output, $return_code);
+        if ($return_code !== 0) {
+            error_log('KSF Module: composer install failed: ' . implode("\n", $output));
         }
     }
 }
