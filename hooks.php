@@ -113,10 +113,10 @@ class hooks_ksf_FA_MeetingBooking extends hooks
      * Register module menus under MeetingBooking application
      */
     function install_options($app) {
-        if ($app->id == 'orders' && method_exists($this, 'add_module_app')) {
-            $this->add_module_app('meetingbookings', _("Meeting Bookings"), 'modules/ksf_FA_MeetingBooking/index.php?view=bookings', SA_ksf_FA_MeetingBookingVIEW);
-            $this->add_module_app('meeting_availability', _("Availability"), 'modules/ksf_FA_MeetingBooking/index.php?view=availability', SA_ksf_FA_MeetingBookingVIEW);
-            $this->add_module_app('meeting_config', _("Meeting Config"), 'modules/ksf_FA_MeetingBooking/index.php?view=config', SA_ksf_FA_MeetingBookingMANAGE);
+        if ($app->id == 'orders') {
+            $app->add_rapp_function(0, 'meetingbookings', _("Meeting Bookings"), 'modules/ksf_FA_MeetingBooking/index.php?view=bookings', SA_ksf_FA_MeetingBookingVIEW);
+            $app->add_rapp_function(0, 'meeting_availability', _("Availability"), 'modules/ksf_FA_MeetingBooking/index.php?view=availability', SA_ksf_FA_MeetingBookingVIEW);
+            $app->add_rapp_function(0, 'meeting_config', _("Meeting Config"), 'modules/ksf_FA_MeetingBooking/index.php?view=config', SA_ksf_FA_MeetingBookingMANAGE);
         }
     }
 
